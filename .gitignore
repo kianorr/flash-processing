@@ -3,3 +3,4 @@
 *.egg-info
 .DS_Store
 .vscode
+hedpy/synthetic/xrays/_runs/*
