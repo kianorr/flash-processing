@@ -157,7 +157,7 @@ def plot_2d(
     title=False,
     axislabels=False,
     object_text=True,
-    reflect_across_vertical=False,
+    reflect_across_vertical=None,
     xaxis_name=None,
     yaxis_name=None,
     slice_of=None,
@@ -249,7 +249,9 @@ def plot_2d(
         data_2d = data_2d[::-1]
 
     # reflect data across r = 0 axis since data is axisymmetric
-    if xaxis_name == "r" or reflect_across_vertical:
+    if reflect_across_vertical is None:
+        reflect_across_vertical = True if xaxis_name == "r" else False
+    if reflect_across_vertical:
         x_axis = np.append(-x_axis[::-1], x_axis)
         # mainly for magnetic fields
         reflected_data_sign = -1 if data_index[name]["divergent"] else 1
